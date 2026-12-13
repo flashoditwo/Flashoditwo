@@ -467,6 +467,7 @@ const bkHTML=c=>{const b=BK[c.id];if(!b)return"";return `<div class="bk"><h4>${b
 const EXT_FORM="https://forms.gle/EcR8Ys8T8SrNYZsW7";
 COMPS.forEach((c,i)=>Object.assign(c,{url:c.cat=="eksternal"?EXT_FORM:"",no:i+1,desc:"Aturan, persyaratan, biaya, hadiah, dan jadwal lomba ini akan diumumkan oleh panitia. Pantau terus informasi terbaru.",req:P,rules:P,fee:P,prize:P,sched:P}));
 COMPS.forEach(c=>{const e=c.cat=="eksternal";Object.assign(c,e?{req:"Pelajar SMP/sederajat.",fee:"Gratis (tanpa biaya)",prize:"Sertifikat, big prize, dan hadiah lainnya",sched:"15–16 Desember 2026"}:{req:"Siswa/i SMA Muhammadiyah 2 Beji.",fee:"Gratis (tanpa biaya)",prize:"Piala",sched:"14–16 Desember 2026"});if(BK[c.id]&&BK[c.id].pages.length){c.desc="Syarat dan ketentuan lengkap ada di booklet di bawah.";c.rules="Lihat booklet di bawah."}});
+{const t=COMPS.find(x=>x.id=="tahfidz");t.desc="Lomba tahfidz sambung ayat Juz 30. Perhatian: di booklet tertulis Juz 29, itu salah. Yang benar adalah Juz 30.";t.rules="Jenis lomba: Sambung Ayat Juz 30 (koreksi: di booklet tertulis Juz 29, yang benar Juz 30). Ketentuan lainnya lihat booklet di bawah.";t.short="Lomba tahfidz sambung ayat Juz 30."}
 const CAT={eksternal:"Eksternal",internal:"Internal"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
