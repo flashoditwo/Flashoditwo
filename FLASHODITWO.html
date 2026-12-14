@@ -396,12 +396,12 @@ footer a.brand{display:flex;padding:0;color:#fff}
 <div class="spd rv" id="sponsor"><div><b>Dokumen Sponsor</b><span id="sdt">Dokumen sponsor belum tersedia. Akan dilampirkan oleh panitia.</span></div><a class="btn p" id="sb" href="#contact">Lihat Dokumen Sponsor</a></div>
 <h3 class="stt" style="margin:34px 0 0">Kontak Panitia</h3><div class="grid3" id="ct"></div></div></section>
 
-<section id="tickets"><div class="wrap"><div class="rv"><span class="eyebrow">Tiket</span><h2>Beli <span class="grad">Tiket</span></h2><p class="lead">Tiket FLASHOWDITWO 3.0 Rp15.000 per tiket. Saat ini hanya tersedia tiket Day 3 (16 Desember 2026). Isi data, bayar lewat QRIS, unggah bukti pembayaran, lalu kirim buktinya ke WhatsApp panitia (0858-1120-3915). Tiket digital langsung kamu terima.</p></div>
+<section id="tickets"><div class="wrap"><div class="rv"><span class="eyebrow">Tiket</span><h2>Beli <span class="grad">Tiket</span></h2><p class="lead">Tiket FLASHOWDITWO 3.0 Rp15.000 per tiket. Saat ini tersedia tiket Day 2 (15 Desember 2026) dan Day 3 (16 Desember 2026). Isi data, bayar lewat QRIS, unggah bukti pembayaran, lalu kirim buktinya ke WhatsApp panitia (0858-1120-3915). Tiket digital langsung kamu terima.</p></div>
 <div class="tkw rv"><form class="tkc tkf" id="tkf" novalidate><h3>Data pembeli</h3>
 <label for="tkname">Nama lengkap</label><input id="tkname" type="text" autocomplete="name" maxlength="60" required placeholder="Nama sesuai identitas">
 <label for="tkcontact">Kontak yang bisa dihubungi</label><input id="tkcontact" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" required placeholder="No. WhatsApp, mis. 0812xxxxxxx"><small>Dipakai panitia untuk konfirmasi pembayaran.</small>
 <div class="lb">Jumlah tiket</div><div class="tkn"><button type="button" id="tkm1" aria-label="Kurangi">−</button><output id="tkq1" aria-live="polite">1</output><button type="button" id="tkp1" aria-label="Tambah">+</button></div>
-<div class="lb">Tiket untuk hari <small>(hanya Day 3 yang tersedia)</small></div><div class="tkd" id="tkd"></div>
+<div class="lb">Tiket untuk hari <small>(tersedia Day 2 dan Day 3)</small></div><div class="tkd" id="tkd"></div>
 <div class="lb">Bukti pembayaran</div><div class="tku"><button type="button" class="btn s" id="tkpick">Pilih foto bukti</button><span id="tkfn">Belum ada file</span><input id="tkproof" type="file" accept="image/*" hidden></div><img class="tkpv" id="tkpv" alt="Pratinjau bukti pembayaran">
 <div class="tkt"><span>Total bayar</span><b id="tktot">Rp15.000</b></div>
 <button class="btn p" type="submit" id="tkgo" style="width:100%">Beli Tiket</button><p class="tkerr" id="tkerr" role="alert"></p></form>
@@ -503,7 +503,7 @@ const TK={price:15000,email:"flashowditwo@gmail.com",key:"fls3_tickets",days:[{n
 {const rp=n=>"Rp"+n.toLocaleString("id-ID"),st={day:3,qty:1};
 const store={get(){try{return JSON.parse(localStorage.getItem(TK.key)||"[]")}catch(e){return[]}},set(a){try{localStorage.setItem(TK.key,JSON.stringify(a))}catch(e){}}};
 const mem=[];const orders=()=>{const s=store.get();return s.length?s:mem};
-const dBox=$("#tkd");dBox.innerHTML=TK.days.filter(d=>d.n==3).map(d=>`<button type="button" data-day="${d.n}" aria-pressed="${d.n==st.day}">Day ${d.n}<br><small>${d.date.replace(" 2026","")}</small></button>`).join("");
+const dBox=$("#tkd");dBox.innerHTML=TK.days.filter(d=>d.n==2||d.n==3).map(d=>`<button type="button" data-day="${d.n}" aria-pressed="${d.n==st.day}">Day ${d.n}<br><small>${d.date.replace(" 2026","")}</small></button>`).join("");
 const upd=()=>{$("#tkq1").textContent=st.qty;$("#tktot").textContent=rp(st.qty*TK.price);$$("#tkd button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day==st.day))};
 dBox.onclick=e=>{const b=e.target.closest("[data-day]");if(b){st.day=+b.dataset.day;upd()}};
 $("#tkm1").onclick=()=>{st.qty=Math.max(1,st.qty-1);upd()};$("#tkp1").onclick=()=>{st.qty=Math.min(10,st.qty+1);upd()};
